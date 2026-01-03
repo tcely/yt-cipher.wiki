@@ -1,16 +1,10 @@
 # Patch Output Policy (Unified Diff)
 
-When a user asks for a "patch" / "unified diff" / "patch(1)" output:
-- Reply with ONE code block fenced as ```patch containing a unified diff (git-style).
-- Use the standard headers: --- a/<path> and +++ b/<path>
-- Include @@ hunks with correct line ranges.
-- Keep the patch minimal: change only what is necessary to implement the requested fix.
-- Do NOT use ```suggestion blocks in that case.
-- Do NOT include extra narrative inside the patch block.
-
------
-
 This repository uses Deno + TypeScript. Source code lives under `src/` (e.g., `src/workerPool.ts`, `src/types.ts`). When providing changes, prefer minimal patches that only modify what is required.
+
+The resulting code files after apply patches are expected to pass these additional checks:
+1. `deno fmt --check`
+2. `deno lint`
 
 ## Hard rule: If the user requests a patch / unified diff / `patch(1)` output
 
@@ -53,3 +47,12 @@ index 0000000..1111111 100644
 - [ ] Minimal changes only (no unrelated edits)
 - [ ] Patch should apply via `git apply` or `patch -p1`
 
+--------
+
+When a user asks for a "patch" / "unified diff" / "patch(1)" output:
+- Reply with ONE code block fenced as ```patch containing a unified diff (git-style).
+- Use the standard headers: --- a/<path> and +++ b/<path>
+- Include @@ hunks with correct line ranges.
+- Keep the patch minimal: change only what is necessary to implement the requested fix.
+- Do NOT use ```suggestion blocks in that case.
+- Do NOT include extra narrative inside the patch block.
